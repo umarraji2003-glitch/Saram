@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سرام Saram | دليلك المميز في تايلند</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f3d36;
+            --primary-light: #165249;
+            --gold: #d4af37;
+            --gold-hover: #b89628;
+            --bg-cream: #f5f2eb;
+            --card-bg: #ffffff;
+            --text-dark: #1e2923;
+            --text-muted: #6c757d;
+            --danger: #d9534f;
+            --success: #28a745;
+            --warning: #f0ad4e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+        }
+
+        .ornate-ar {
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--gold);
+            font-size: 26px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .ornate-en {
+            font-family: 'Amiri', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .logo-emblem {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: radial-gradient(circle, var(--primary-light), var(--primary));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            position: relative;
+        }
+
+        .logo-emblem::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            border: 1px dashed var(--gold);
+        }
+
+        .logo-emblem span {
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--gold);
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        #login-screen {
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--primary) 0%, #092622 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--bg-cream);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 25px;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .login-logo-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .login-logo-wrap .logo-emblem {
+            width: 75px;
+            height: 75px;
+            margin-bottom: 10px;
+        }
+
+        .login-logo-wrap .logo-emblem span {
+            font-size: 24px;
+        }
+
+        .login-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .login-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        #app-wrapper {
+            display: none;
+            padding-bottom: 85px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .brand-names {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .account-dropdown {
+            display: none;
+            position: absolute;
+            top: 58px;
+            right: 0;
+            background: var(--primary);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            width: 230px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .account-dropdown.show { display: block; }
+
+        .account-dropdown div {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .account-dropdown div:hover { background: var(--primary-light); }
+        .account-dropdown .account-heading { cursor:default; line-height:1.8; display:block; }
+        .account-dropdown .menu-action { width:100%; border:0; text-align:right; background:transparent; font:inherit; }
+        .support-card { background:#fff; border:1px solid #e8e1d3; border-radius:14px; padding:18px; margin-bottom:14px; }
+        .support-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #eee; }
+        .support-row:last-child { border-bottom:0; }
+        .support-value { direction:ltr; text-align:left; font-weight:bold; color:var(--primary); overflow-wrap:anywhere; }
+
+        .controls-top {
+            display: flex;
+            gap: 6px;
+        }
+
+        select.top-select {
+            background: var(--primary-light);
+            color: white;
+            border: 1px solid var(--gold);
+            padding: 5px 6px;
+            border-radius: 8px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h2 {
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .hero-banner p { font-size: 13px; opacity: 0.95; }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .cat-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: var(--gold);
+            border-color: var(--gold);
+            font-weight: bold;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eae6df;
+        }
+
+        .product-img-box {
+            background: var(--primary);
+            height: 145px;
+            position: relative;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-discount {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--gold);
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .product-info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .current-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .converted-price {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--primary);
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .whatsapp-share {
+            text-align: center;
+            font-size: 11px;
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+            display: block;
+        }
+
+        .section-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--primary);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+        }
+
+        .form-group { margin-bottom: 10px; }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .status-approved { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-delivered { background:#d9ecff; color:#084b83; border:1px solid #b6dcff; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+
+        .tracker-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+        .step {
+            text-align: center;
+            font-size: 11px;
+            flex: 1;
+            color: #999;
+        }
+
+        .step.active { color: var(--primary); font-weight: bold; }
+
+        .step-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 4px;
+        }
+
+        .step.active .step-dot {
+            background: var(--gold);
+            border: 3px solid var(--primary);
+        }
+
+        .driver-box {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .btn-danger {
+            background: #fff0f0;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show { display: flex; }
+        .delivery-modal-box { max-height:90vh; overflow-y:auto; text-align:right; max-width:420px; }
+
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            border-top: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #ccc;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer;
+            position: relative;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            font-size: 19px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: 28%;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+
+        .kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:15px; }
+        .kpi-card { background:#fff; border:1px solid #e8e1d3; border-radius:11px; padding:11px 7px; text-align:center; box-shadow:0 2px 7px rgba(0,0,0,.04); }
+        .kpi-card strong { display:block; color:var(--primary); font-size:19px; }
+        .kpi-card small { display:block; color:var(--text-muted); font-size:10px; line-height:1.5; }
+        .stock-warning { display:inline-block; color:#b42318; background:#fff0ef; border:1px solid #f2b8b5; border-radius:6px; padding:2px 6px; font-size:11px; font-weight:bold; margin-top:4px; }
+        .stock-out { display:inline-block; color:#fff; background:#b42318; border-radius:6px; padding:3px 7px; font-size:11px; font-weight:bold; margin-top:4px; }
+        .edit-product-image { width:100%; max-height:230px; object-fit:contain; background:#f5f2eb; border-radius:10px; margin-bottom:12px; }
+        .btn-edit { background:#e8f1ef; color:var(--primary); border:1px solid var(--primary); padding:6px 11px; border-radius:7px; cursor:pointer; font-size:12px; font-weight:bold; }
+        @media(max-width:380px){ .kpi-grid{grid-template-columns:1fr;} .kpi-card{display:flex;justify-content:space-between;align-items:center;} }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-logo-wrap">
+                <div class="logo-emblem"><span>سرام</span></div>
+                <div>
+                    <span class="ornate-ar" style="color:var(--primary); font-size:32px;">سِـرَام</span>
+                    <span class="ornate-en" style="color:var(--gold-hover); font-size:26px;">Saram</span>
+                </div>
+            </div>
+            <div class="login-title">تسجيل الدخول إلى المتجر</div>
+            <div class="login-sub">دليلك المميز في تايلند لمنتجات العناية بالبشرة والشعر والجسم</div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" id="loginName" placeholder="الاسم (اختياري للتسجيل الجديد)">
+            </div>
+            <div class="form-group">
+                <input type="tel" class="form-control" id="loginPhone" placeholder="رقم الهاتف (مثال: 0500000000)">
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" id="loginPass" placeholder="الرقم السري">
+            </div>
+
+            <button class="btn-primary" style="width: 100%; padding: 12px; font-size: 16px; margin-bottom: 10px;" onclick="handleLogin()">دخول المتجر</button>
+            <div style="font-size: 12px; color: var(--text-muted);">
+                سيتم حفظ حسابك تلقائياً لتسهيل الدخول في المرات القادمة
+            </div>
+        </div>
+    </div>
+
+    <div id="merchant-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="font-size: 30px; margin-bottom: 8px;">🔐</div>
+            <h3 style="color: var(--primary); margin-bottom: 6px;">دخول لوحة التاجر</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">يرجى إدخال الرقم السري الخاص بالإدارة للمتابعة</p>
+            <div class="form-group">
+                <input type="password" class="form-control" id="merchantPassInput" placeholder="أدخل الرقم السري هنا" style="text-align: center; letter-spacing: 2px;">
+            </div>
+            <div class="form-row">
+                <button class="btn-primary" onclick="verifyMerchantPass()">دخول</button>
+                <button class="btn-danger" style="flex:1;" onclick="closeMerchantModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-wrapper">
+        <header>
+            <div class="brand-box" onclick="toggleAccountMenu()" title="حسابي والقائمة">
+                <div class="logo-emblem"><span>سرام</span></div>
+                <div class="brand-names">
+                    <span class="ornate-ar">سِـرَام</span>
+                    <span class="ornate-en">Saram</span>
+                </div>
+                <div class="account-dropdown" id="accountMenu" onclick="event.stopPropagation()">
+                    <div class="account-heading" id="currentUserDisplay" style="background: rgba(212,175,55,0.15); font-weight:bold; color:var(--gold);">👤 حسابك</div>
+                    <button class="menu-action" onclick="openSupportPage()">🛟 الدعم الفني</button>
+                    <button class="menu-action" onclick="openMerchantModal()">⚙️ الإدارة</button>
+                    <button class="menu-action" onclick="logoutUser()">🚪 تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <div class="controls-top">
+                <select class="top-select" id="langSelect" onchange="changeLanguage()">
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="th">🇹🇭 ไทย</option>
+                    <option value="ms">🇲🇾 Melayu</option>
+                </select>
+                <select class="top-select" id="currencySelect" onchange="renderAll()">
+                    <option value="SAR">ر.س SAR</option>
+                    <option value="THB">฿ THB</option>
+                    <option value="MYR">RM MYR</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="container">
+            <div id="page-store" class="page active">
+                <div class="hero-banner">
+                    <h2 data-i18n="welcomeTitle">أهلاً بك في سِـرَام</h2>
+                    <p data-i18n="welcomeSub">دليلك المميز في تايلند لمنتجات العناية بالبشرة والشعر والجسم</p>
+                </div>
+
+                <input type="text" class="search-bar" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="renderProducts()">
+
+                <div class="categories">
+                    <button class="cat-btn active" onclick="filterCat('all', this)" data-i18n="catAll">الكل</button>
+                    <button class="cat-btn" onclick="filterCat('skin', this)" data-i18n="catSkin">العناية بالبشرة</button>
+                    <button class="cat-btn" onclick="filterCat('hair', this)" data-i18n="catHair">العناية بالشعر</button>
+                    <button class="cat-btn" onclick="filterCat('body', this)" data-i18n="catBody">العناية بالجسم</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+
+            <div id="page-cart" class="page">
+                <div class="section-card">
+                    <div class="section-title">سلة المشتريات</div>
+                    <div id="cartItemsContainer"></div>
+                    <div style="margin-top: 10px; font-size: 12px; color: var(--primary); background: #f9f6ee; padding: 8px; border-radius: 6px;">
+                        ⚙️ يمكنك تغيير العملة (البات التايلندي، الريال، الرينغيت) من القائمة العلوية.
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-title">بيانات العميل والتوصيل</div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="custName" placeholder="الاسم الكامل">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-control" id="custPhone" placeholder="رقم الجوال (واتساب)">
+                    </div>
+                    <div class="form-row form-group">
+                        <input type="text" class="form-control" id="custCity" placeholder="المدينة (مثلاً: بانكوك، الرياض)">
+                        <input type="text" class="form-control" id="custDistrict" placeholder="الحي">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="custAddress" placeholder="العنوان التفصيلي (شارع، مبنى، فندق)">
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" id="paymentMethod">
+                            <option value="COD">الدفع عند الاستلام</option>
+                            <option value="Transfer">تحويل بنكي / PromptPay</option>
+                        </select>
+                    </div>
+                    <div class="form-row form-group">
+                        <input type="text" class="form-control" id="couponInput" placeholder="كود الخصم (SARAM10)">
+                        <button class="btn-gold" style="flex: 0.4;" onclick="applyCoupon()">تطبيق</button>
+                    </div>
+                    <div id="cartSummary" style="margin: 12px 0; font-weight: bold; font-size: 15px;"></div>
+                    <button class="btn-primary" style="width: 100%; padding: 12px; font-size: 15px;" onclick="openDeliveryModal()">إرسال الطلب (بانتظار موافقة التاجر)</button>
+                </div>
+            </div>
+
+            <div id="page-orders" class="page">
+                <div class="section-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><div class="section-title" style="margin:0;border:0;">طلباتي وحالة التوصيل</div><button class="btn-danger" onclick="deleteMyRejectedOrders()">🗑️ حذف الطلبات المرفوضة</button></div>
+                    <div id="ordersList"></div>
+                </div>
+            </div>
+
+            <div id="page-admin" class="page">
+                <div class="kpi-grid">
+                    <div class="kpi-card"><strong id="kpiSales">0</strong><small>إجمالي المبيعات المعتمدة</small></div>
+                    <div class="kpi-card"><strong id="kpiPending">0</strong><small>الطلبات المعلقة</small></div>
+                    <div class="kpi-card"><strong id="kpiLowStock">0</strong><small>منتجات قاربت على النفاد</small></div>
+                </div>
+                <div class="section-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><div class="section-title" style="margin:0;border:0;">📋 إدارة الطلبات والموافقة وتعيين المندوب</div><button class="btn-danger" onclick="deleteAllRejectedOrders()">🗑️ حذف كل الطلبات المرفوضة</button></div>
+                    <div id="adminOrdersList"></div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-title">👥 حسابات العملاء ونقاط الولاء</div>
+                    <p style="font-size:12px;color:var(--text-muted);">كل 500 ريال من الطلبات المكتملة = نقطة واحدة. لا يتم عرض كلمات المرور.</p>
+                    <div id="adminCustomersList"></div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-title">🚚 إعداد مناديب التوصيل</div>
+                    <div class="form-row form-group">
+                        <input type="text" class="form-control" id="driverNameInput" placeholder="اسم المندوب">
+                        <input type="tel" class="form-control" id="driverPhoneInput" placeholder="رقم الاتصال">
+                    </div>
+                    <button class="btn-primary" style="width: 100%; padding: 9px; margin-bottom: 12px;" onclick="addDriver()">+ إضافة مندوب توصيل</button>
+                    <div id="driversList"></div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-title">➕ إضافة منتج جديد (من الاستديو)</div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="newProdName" placeholder="اسم المنتج">
+                    </div>
+                    <div class="form-row form-group">
+                        <input type="number" class="form-control" id="newProdPrice" placeholder="السعر بالريال (SAR)">
+                        <input type="number" class="form-control" id="newProdOldPrice" placeholder="قبل الخصم (اختياري)">
+                    </div>
+                    <div class="form-row form-group">
+                        <input type="number" class="form-control" id="newProdWeight" min="0.01" step="0.01" value="5" placeholder="وزن المنتج">
+                        <select class="form-control" id="newProdWeightUnit"><option value="g">جرام (g)</option><option value="kg">كيلو (kg)</option></select>
+                    </div>
+                    <div class="form-row form-group">
+                        <select class="form-control" id="newProdCat">
+                            <option value="skin">العناية بالبشرة</option>
+                            <option value="hair">العناية بالشعر</option>
+                            <option value="body">العناية بالجسم</option>
+                        </select>
+                        <input type="number" class="form-control" id="newProdStock" placeholder="الكمية المتوفرة">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 13px; display: block; margin-bottom: 5px;">🖼️ اختر صورة المنتج من الاستديو:</label>
+                        <input type="file" accept="image/*" class="form-control" id="newProdImg">
+                    </div>
+                    <button class="btn-gold" style="width: 100%; padding: 10px; font-size: 15px;" onclick="addNewProduct()">حفظ ونشر المنتج</button>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-title">📦 إدارة المنتجات والمخزون</div>
+                    <div id="adminProductsList"></div>
+                </div>
+            </div>
+
+            <div id="page-edit-product" class="page">
+                <div class="section-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                        <div class="section-title" style="margin:0;border:0;">✏️ تعديل المنتج</div>
+                        <button class="cat-btn" onclick="backToAdmin()">رجوع ←</button>
+                    </div>
+                    <img id="editProdPreview" class="edit-product-image" alt="صورة المنتج">
+                    <div class="form-group"><label>اسم المنتج</label><input id="editProdName" class="form-control" type="text"></div>
+                    <div class="form-group"><label>التصنيف</label><select id="editProdCat" class="form-control"><option value="skin">بشرة</option><option value="hair">شعر</option><option value="body">جسم</option></select></div>
+                    <div class="form-row form-group"><div style="flex:1"><label>السعر الحالي (SAR)</label><input id="editProdPrice" class="form-control" type="number" min="0" step="0.01" oninput="updateEditDiscount()"></div><div style="flex:1"><label>السعر قبل الخصم</label><input id="editProdOldPrice" class="form-control" type="number" min="0" step="0.01" oninput="updateEditDiscount()"></div></div>
+                    <div id="editDiscountLabel" style="font-size:13px;color:var(--success);margin-bottom:10px;font-weight:bold;">نسبة الخصم: 0%</div>
+                    <div class="form-row form-group"><div style="flex:1"><label>وزن العبوة</label><input id="editProdWeight" class="form-control" type="number" min="0.01" step="0.01"></div><div style="flex:1"><label>وحدة الوزن</label><select id="editProdWeightUnit" class="form-control"><option value="g">جرام (g)</option><option value="kg">كيلو (kg)</option></select></div></div>
+                    <div class="form-group"><label>الكمية المتوفرة</label><input id="editProdStock" class="form-control" type="number" min="0" step="1"></div>
+                    <div class="form-group"><label>استبدال الصورة من الاستديو أو الكاميرا</label><input id="editProdImg" class="form-control" type="file" accept="image/*" capture="environment" onchange="previewEditImage(event)"></div>
+                    <button class="btn-gold" style="width:100%;padding:11px;margin-bottom:9px;" onclick="saveProductEdits()">💾 حفظ التعديلات</button>
+                    <button class="btn-danger" style="width:100%;padding:10px;" onclick="confirmDeleteEditedProduct()">🗑️ حذف المنتج نهائياً</button>
+                </div>
+            </div>
+
+            <div id="page-support" class="page">
+                <div class="section-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                        <div class="section-title" style="margin:0;border:0;">🛟 الدعم الفني وحساباتي</div>
+                        <button class="cat-btn" onclick="switchPage('store')">رجوع ←</button>
+                    </div>
+                    <div class="support-card">
+                        <h3 style="color:var(--primary);margin-bottom:8px;">تواصل مع إدارة سِـرَام</h3>
+                        <p style="font-size:13px;color:var(--text-muted);">إذا واجهتك مشكلة في الطلب أو المتجر، تواصل معنا عبر الوسائل التالية.</p>
+                        <div class="support-row"><strong>رقم الجوال</strong><a class="support-value" href="tel:+66650623872">+66650623872</a></div>
+                        <div class="support-row"><strong>LINE ID</strong><span class="support-value">umar_raji</span></div>
+                        <a class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-top:14px;padding:11px;" href="https://line.me/ti/p/iKn3SOHqrR" target="_blank" rel="noopener">فتح محادثة LINE</a>
+                    </div>
+                    <div class="support-card">
+                        <h3 style="color:var(--primary);margin-bottom:8px;">حسابي المسجل</h3>
+                        <div id="supportAccountDetails" style="font-size:14px;line-height:2;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchPage('store', this)">
+                <span class="nav-icon">🏪</span>
+                <span data-i18n="navStore">المتجر</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('cart', this)">
+                <span class="nav-icon">🛍️</span>
+                <span class="cart-badge" id="cartBadge">0</span>
+                <span data-i18n="navCart">السلة</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('orders', this)">
+                <span class="nav-icon">📦</span>
+                <span data-i18n="navOrders">طلباتي</span>
+            </div>
+        </nav>
+    </div>
+
+    <div id="delivery-modal" class="modal-overlay">
+        <div class="modal-box delivery-modal-box">
+            <h3 style="color:var(--primary);margin-bottom:12px;">تأكيد نوع التوصيل</h3>
+            <div class="form-group">
+                <label for="deliveryTypeChoice" style="display:block;margin-bottom:6px;font-weight:bold;">اختر نوع الطلب</label>
+                <select id="deliveryTypeChoice" class="form-control" onchange="toggleInternationalFields()">
+                    <option value="local">توصيل محلي</option>
+                    <option value="international">شحن دولي</option>
+                </select>
+            </div>
+            <div id="internationalFields" style="display:none;">
+                <div class="form-group"><input id="intlFullName" class="form-control" type="text" placeholder="الاسم الكامل" autocomplete="name"></div>
+                <div class="form-group"><input id="intlEmail" class="form-control" type="email" placeholder="البريد الإلكتروني" autocomplete="email"></div>
+                <div class="form-group"><input id="intlPhone" class="form-control" type="tel" placeholder="رقم الهاتف مع مفتاح الدولة" autocomplete="tel"></div>
+                <div class="form-group"><input id="intlCountry" class="form-control" type="text" placeholder="الدولة" autocomplete="country-name"></div>
+                <div class="form-group"><input id="intlCity" class="form-control" type="text" placeholder="المدينة"></div>
+                <div class="form-group"><input id="intlDistrict" class="form-control" type="text" placeholder="اسم الحي"></div>
+                <div class="form-group"><input id="intlAddress" class="form-control" type="text" placeholder="العنوان التفصيلي ورقم المبنى والشارع" autocomplete="street-address"></div>
+            </div>
+            <div class="form-row" style="margin-top:12px;">
+                <button class="btn-primary" onclick="confirmDeliveryType()">تأكيد وإرسال الطلب</button>
+                <button class="btn-danger" style="flex:1;" onclick="closeDeliveryModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MERCHANT_SECRET = "UMR&CN8";
+
+        const rates = {
+            SAR: { rate: 1, symbol: 'ر.س' },
+            THB: { rate: 9.2, symbol: '฿ THB' },
+            MYR: { rate: 1.18, symbol: 'RM' }
+        };
+
+        const i18n = {
+            ar: {
+                welcomeTitle: "أهلاً بك في سِـرَام",
+                welcomeSub: "دليلك المميز في تايلند لمنتجات العناية بالبشرة والشعر والجسم",
+                catAll: "الكل", catSkin: "العناية بالبشرة", catHair: "العناية بالشعر", catBody: "العناية بالجسم",
+                addCart: "إضافة إلى السلة", buyNow: "شراء على طول",
+                navStore: "المتجر", navCart: "السلة", navOrders: "طلباتي", navSettings: "لوحة التاجر"
+            },
+            en: {
+                welcomeTitle: "Welcome to Saram",
+                welcomeSub: "Your premier guide in Thailand for skin, hair & body care products",
+                catAll: "All", catSkin: "Skin Care", catHair: "Hair Care", catBody: "Body Care",
+                addCart: "Add to Cart", buyNow: "Buy Now",
+                navStore: "Store", navCart: "Cart", navOrders: "Orders", navSettings: "Merchant"
+            },
+            th: {
+                welcomeTitle: "ยินดีต้อนรับสู่ ซารัม",
+                welcomeSub: "คู่มือผลิตภัณฑ์ดูแลผิว ผม และผิวกายที่ดีที่สุดในประเทศไทย",
+                catAll: "ทั้งหมด", catSkin: "ดูแลผิวหน้า", catHair: "ดูแลเส้นผม", catBody: "ดูแลผิวกาย",
+                addCart: "เพิ่มลงตะกร้า", buyNow: "ซื้อเลย",
+                navStore: "ร้านค้า", navCart: "ตะกร้า", navOrders: "คำสั่งซื้อ", navSettings: "ผู้ขาย"
+            },
+            ms: {
+                welcomeTitle: "Selamat Datang ke Saram",
+                welcomeSub: "Panduan utama anda di Thailand untuk penjagaan kulit, rambut & badan",
+                catAll: "Semua", catSkin: "Penjagaan Kulit", catHair: "Penjagaan Rambut", catBody: "Penjagaan Badan",
+                addCart: "Tambah ke Troli", buyNow: "Beli Sekarang",
+                navStore: "Kedai", navCart: "Troli", navOrders: "Pesanan", navSettings: "Peniaga"
+            }
+        };
+
+        let currentUser = JSON.parse(localStorage.getItem('saram_user')) || null;
+        let products = JSON.parse(localStorage.getItem('saram_products')) || [
+            { id: 1, name: "كريم الكولاجين التايلندي الفاخر", price: 89, oldPrice: 129, cat: "skin", stock: 15, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400" },
+            { id: 2, name: "زيت جوز الهند العضوي للشعر", price: 65, oldPrice: 85, cat: "hair", stock: 2, img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400" },
+            { id: 3, name: "مقشر الجسم بالأعشاب التايلندية", price: 75, oldPrice: 99, cat: "body", stock: 10, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400" },
+            { id: 4, name: "سيروم التفتيح بالذهب والفيتامينات", price: 110, oldPrice: 150, cat: "skin", stock: 8, img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400" }
+        ];
+
+        let drivers = JSON.parse(localStorage.getItem('saram_drivers')) || [
+            { id: 1, name: "أحمد محمد (مندوب بانكوك)", phone: "+66 50 123 4567" },
+            { id: 2, name: "سومشاي (مندوب بوكيت)", phone: "+66 81 987 6543" }
+        ];
+
+        let orders = JSON.parse(localStorage.getItem('saram_orders')) || [];
+        let customers = JSON.parse(localStorage.getItem('saram_customers')) || [];
+        let cart = [];
+        let currentCat = 'all';
+        let discountPercent = 0;
+        let editingProductId = null;
+        let editedImageData = null;
+
+        window.onload = function() {
+            if (currentUser) {
+                showApp();
+            }
+        };
+
+        function handleLogin() {
+            const name = document.getElementById('loginName').value.trim() || "عميل سرام";
+            const phone = document.getElementById('loginPhone').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+
+            if (!phone || !pass) {
+                return alert("يرجى إدخال رقم الهاتف والرقم السري للدخول");
+            }
+
+            currentUser = { name, phone };
+            const normalizedPhone = phone.replace(/\s/g, '');
+            let customerRecord = customers.find(c => (c.phone || '').replace(/\s/g, '') === normalizedPhone);
+            if (!customerRecord) {
+                customerRecord = { id: Date.now(), name, phone, points: 0, registeredAt: new Date().toISOString(), loginCount: 0, lastLogin: null };
+                customers.push(customerRecord);
+            }
+            customerRecord.name = name; customerRecord.phone = phone;
+            customerRecord.loginCount = Number(customerRecord.loginCount || 0) + 1;
+            customerRecord.lastLogin = new Date().toISOString();
+            localStorage.setItem('saram_customers', JSON.stringify(customers));
+            localStorage.setItem('saram_user', JSON.stringify(currentUser));
+            showApp();
+        }
+
+        function showApp() {
+            if (currentUser) {
+                const phoneKey = (currentUser.phone || '').replace(/\s/g, '');
+                let record = customers.find(c => (c.phone || '').replace(/\s/g, '') === phoneKey);
+                if (!record) {
+                    record = { id: Date.now(), name: currentUser.name || 'عميل سرام', phone: currentUser.phone || '', points: 0, manualPoints: 0, registeredAt: new Date().toISOString(), loginCount: 1, lastLogin: new Date().toISOString() };
+                    customers.push(record);
+                    localStorage.setItem('saram_customers', JSON.stringify(customers));
+                }
+            }
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-wrapper').style.display = 'block';
+            const accountRecord = customers.find(c => (c.phone || '').replace(/\s/g, '') === (currentUser.phone || '').replace(/\s/g, ''));
+            document.getElementById('currentUserDisplay').innerHTML = `👤 الحساب المسجل<br><span style="color:white;font-weight:normal">الاسم: ${escapeHtml(currentUser.name)}<br>الجوال: ${escapeHtml(currentUser.phone)}<br>النقاط: ${accountRecord ? customerCalculatedPoints(accountRecord) : 0}</span>`;
+            document.getElementById('supportAccountDetails').innerHTML = `<div><strong>الاسم الكامل:</strong> ${escapeHtml(currentUser.name)}</div><div><strong>رقم الجوال:</strong> <span dir="ltr">${escapeHtml(currentUser.phone)}</span></div>`;
+            document.getElementById('custName').value = currentUser.name;
+            document.getElementById('custPhone').value = currentUser.phone;
+            renderAll();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('saram_user');
+            currentUser = null;
+            document.getElementById('accountMenu').classList.remove('show');
+            document.getElementById('app-wrapper').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        function openMerchantModal() {
+            document.getElementById('accountMenu').classList.remove('show');
+            document.getElementById('merchantPassInput').value = '';
+            document.getElementById('merchant-modal').classList.add('show');
+        }
+
+        function closeMerchantModal() {
+            document.getElementById('merchant-modal').classList.remove('show');
+        }
+
+        function verifyMerchantPass() {
+            const entered = document.getElementById('merchantPassInput').value.trim();
+            if (entered === MERCHANT_SECRET) {
+                closeMerchantModal();
+                switchPage('admin');
+            } else {
+                alert("❌ الرقم السري غير صحيح! لا يمكنك الدخول للوحة التاجر.");
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function weightInGrams(product) {
+            const amount = Number(product?.weightAmount || 0);
+            return product?.weightUnit === 'kg' ? amount * 1000 : amount;
+        }
+        function formatProductWeight(product, quantity = 1) {
+            const grams = weightInGrams(product) * quantity;
+            if (!grams) return 'الوزن غير محدد';
+            return grams >= 1000 ? `${Number((grams / 1000).toFixed(3))} كجم` : `${Number(grams.toFixed(2))} جرام`;
+        }
+        function formatPrice(sarAmount) {
+            const curr = document.getElementById('currencySelect').value;
+            const val = (sarAmount * rates[curr].rate).toFixed(curr === 'THB' ? 0 : 1);
+            return `${val} ${rates[curr].symbol}`;
+        }
+
+        function toggleAccountMenu() {
+            document.getElementById('accountMenu').classList.toggle('show');
+        }
+
+        function openSupportPage() {
+            document.getElementById('accountMenu').classList.remove('show');
+            switchPage('support');
+        }
+
+        function switchPage(pageId, navEl) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            if (navEl) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                navEl.classList.add('active');
+            }
+            renderAll();
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('langSelect').value;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.textContent = i18n[lang][key];
+            });
+            renderProducts();
+        }
+
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const lang = document.getElementById('langSelect').value;
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            products.filter(p => (currentCat === 'all' || p.cat === currentCat) && p.name.toLowerCase().includes(query))
+            .forEach(p => {
+                const discount = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+                const thbVal = Math.round(p.price * rates.THB.rate);
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            ${discount > 0 ? `<span class="badge-discount">-${discount}%</span>` : ''}
+                            <img src="${p.img}" alt="${p.name}">
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-title">${p.name}</div>
+                                <span class="current-price">${formatPrice(p.price)}</span>
+                                ${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ''}
+                                <span class="converted-price">≈ ${thbVal} THB (بات تايلندي)</span>
+                                <small style="display:block;color:#777;margin-top:4px;">⚖️ وزن العبوة: ${p.weightAmount ? (p.weightAmount + (p.weightUnit === 'kg' ? ' كجم' : ' جرام')) : 'لم يحدد بعد'}</small>
+                            </div>
+                            <div>
+                                ${p.stock <= 0 ? '<span class="stock-out">نفدت الكمية</span>' : (p.stock < 4 ? `<span class="stock-warning">⚠️ قارب على النفاد — متبقي ${p.stock}</span>` : `<small style="color:#777;display:block;margin:3px 0;">المتوفر: ${p.stock}</small>`)}
+                                <div class="card-actions">
+                                    <button class="btn-gold" ${p.stock <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed"' : ''} onclick="addToCart(${p.id}, false)">${p.stock <= 0 ? 'نفدت الكمية' : i18n[lang].addCart}</button>
+                                    <button class="btn-primary" ${p.stock <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed"' : ''} onclick="addToCart(${p.id}, true)">${p.stock <= 0 ? 'غير متاح' : i18n[lang].buyNow}</button>
+                                </div>
+                                <a class="whatsapp-share" onclick="shareWhatsapp('${p.name}', ${p.price})">مشاركة عبر واتساب</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id, goNow) {
+            const prod = products.find(p => p.id === id);
+            if (!prod || prod.stock <= 0) return alert('عذراً، المنتج نفد من المخزون.');
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                if (existing.qty >= prod.stock) return alert('لا توجد كمية إضافية متاحة من هذا المنتج.');
+                existing.qty++;
+            } else cart.push({ ...prod, qty: 1 });
+            updateCartBadge();
+            if (goNow) switchPage('cart', document.querySelectorAll('.nav-item')[1]);
+            else alert('تمت الإضافة إلى السلة!');
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = count;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888;">السلة فارغة حالياً</p>';
+                document.getElementById('cartSummary').innerHTML = '';
+                return;
+            }
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                subtotal += item.price * item.qty;
+                return `
+                    <div class="admin-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${formatPrice(item.price)} × ${item.qty}<br>وزن العبوة: ${formatProductWeight(item)} • الإجمالي: ${formatProductWeight(item, item.qty)}</small>
+                        </div>
+                        <div>
+                            <button class="cat-btn" onclick="changeQty(${idx}, 1)">+</button>
+                            <span> ${item.qty} </span>
+                            <button class="cat-btn" onclick="changeQty(${idx}, -1)">-</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discountVal = (subtotal * discountPercent) / 100;
+            const total = subtotal - discountVal;
+
+            document.getElementById('cartSummary').innerHTML = `
+                المجموع: ${formatPrice(subtotal)} <br>
+                <span style="color:var(--primary); font-size:17px;">الإجمالي: ${formatPrice(total)}</span>
+            `;
+        }
+
+        function changeQty(idx, delta) {
+            cart[idx].qty += delta;
+            const available = products.find(p => p.id === cart[idx].id)?.stock ?? 0;
+            if (cart[idx].qty > available) { cart[idx].qty = available; alert('وصلت للحد الأقصى المتوفر في المخزون.'); }
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponInput').value.trim().toUpperCase();
+            if (code === 'SARAM10') {
+                discountPercent = 10;
+                alert('تم تطبيق خصم 10% بنجاح!');
+                renderCart();
+            } else {
+                alert('كود الخصم غير صحيح');
+            }
+        }
+
+        function openDeliveryModal() {
+            if (cart.length === 0) return alert('السلة فارغة!');
+            document.getElementById('deliveryTypeChoice').value = 'local';
+            toggleInternationalFields();
+            document.getElementById('delivery-modal').classList.add('show');
+        }
+        function closeDeliveryModal() {
+            document.getElementById('delivery-modal').classList.remove('show');
+        }
+        function toggleInternationalFields() {
+            const international = document.getElementById('deliveryTypeChoice').value === 'international';
+            document.getElementById('internationalFields').style.display = international ? 'block' : 'none';
+        }
+        function confirmDeliveryType() {
+            const type = document.getElementById('deliveryTypeChoice').value;
+            let internationalDetails = null;
+            if (type === 'international') {
+                internationalDetails = {
+                    fullName: document.getElementById('intlFullName').value.trim(),
+                    email: document.getElementById('intlEmail').value.trim(),
+                    phone: document.getElementById('intlPhone').value.trim(),
+                    country: document.getElementById('intlCountry').value.trim(),
+                    city: document.getElementById('intlCity').value.trim(),
+                    district: document.getElementById('intlDistrict').value.trim(),
+                    address: document.getElementById('intlAddress').value.trim()
+                };
+                if (Object.values(internationalDetails).some(value => !value)) return alert('يرجى تعبئة جميع بيانات الشحن الدولي.');
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(internationalDetails.email)) return alert('يرجى إدخال بريد إلكتروني صحيح.');
+            }
+            closeDeliveryModal();
+            placeOrder(type, internationalDetails);
+        }
+
+        function placeOrder(deliveryType = 'local', internationalDetails = null) {
+            if (cart.length === 0) return alert('السلة فارغة!');
+            const name = document.getElementById('custName').value || currentUser.name;
+            const phone = document.getElementById('custPhone').value || currentUser.phone;
+            const city = document.getElementById('custCity').value || 'بانكوك';
+            const address = document.getElementById('custAddress').value || '';
+            const itemsText = cart.map(i => `${i.name} × ${i.qty} (العبوة ${formatProductWeight(i)}، الإجمالي ${formatProductWeight(i, i.qty)})`).join('، ');
+            const totalWeightGrams = cart.reduce((sum, i) => sum + weightInGrams(i) * i.qty, 0);
+            for (const item of cart) {
+                const liveProduct = products.find(p => p.id === item.id);
+                if (!liveProduct || liveProduct.stock < item.qty) return alert(`الكمية غير كافية للمنتج: ${item.name}. حدّث السلة وحاول مجدداً.`);
+            }
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const district = document.getElementById('custDistrict').value || '';
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const isInternational = deliveryType === 'international';
+            const finalName = isInternational ? internationalDetails.fullName : name;
+            const finalPhone = isInternational ? internationalDetails.phone : phone;
+            const finalCity = isInternational ? internationalDetails.city : city;
+            const finalDistrict = isInternational ? internationalDetails.district : district;
+            const finalAddress = isInternational
+                ? `${internationalDetails.country} - ${internationalDetails.city} - ${internationalDetails.district} - ${internationalDetails.address}`
+                : `${city} - ${district} - ${address}`;
+
+            const newOrder = {
+                id: "SR" + Math.floor(100000 + Math.random() * 900000),
+                hijri: "٢١ جمادى الآخرة ١٤٤٨ هـ",
+                gregorian: new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }),
+                total: total,
+                items: itemsText,
+                itemDetails: cart.map(i => ({ name: i.name, qty: i.qty, weightAmount: Number(i.weightAmount || 0), weightUnit: i.weightUnit || 'g', totalGrams: weightInGrams(i) * i.qty })),
+                totalWeightGrams,
+                status: 'pending',
+                driver: null,
+                customer: `${finalName} (${finalPhone})`,
+                customerName: finalName,
+                customerPhone: finalPhone,
+                city: finalCity,
+                district: finalDistrict,
+                address: finalAddress,
+                deliveryType,
+                internationalDetails: isInternational ? internationalDetails : null,
+                customerEmail: isInternational ? internationalDetails.email : '',
+                paymentMethod
+            };
+
+            cart.forEach(item => { const product = products.find(p => p.id === item.id); if (product) product.stock -= item.qty; });
+            localStorage.setItem('saram_products', JSON.stringify(products));
+            orders.unshift(newOrder);
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            cart = [];
+            updateCartBadge();
+            alert('تم إرسال طلبك! حالته الآن (معلق) بانتظار موافقة التاجر وتعيين المندوب.');
+            switchPage('orders', document.querySelectorAll('.nav-item')[2]);
+        }
+
+        function renderOrders() {
+            const list = document.getElementById('ordersList');
+            const myOrders = orders.filter(o => (o.customerPhone || '').replace(/\s/g, '') === (currentUser?.phone || '').replace(/\s/g, '') || (!o.customerPhone && o.customer && o.customer.includes(currentUser?.phone || '\u0000')));
+            if (myOrders.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#888;">لا توجد طلبات حتى الآن</p>';
+                return;
+            }
+            list.innerHTML = myOrders.map(o => {
+                let badgeHtml = '';
+                if (o.status === 'pending') badgeHtml = '<span class="status-badge status-pending">⏳ معلق (بانتظار موافقة التاجر)</span>';
+                else if (o.status === 'approved') badgeHtml = '<span class="status-badge status-approved">✅ تمت الموافقة وجاري التوصيل</span>';
+                else if (o.status === 'delivered') badgeHtml = '<span class="status-badge status-delivered">📦 تم التوصيل</span>';
+                else badgeHtml = '<span class="status-badge status-rejected">❌ مرفوض</span>';
+                let eta = 'لم يحدد التاجر موعد الوصول بعد';
+                if (o.expectedArrival) {
+                    const etaDate = new Date(o.expectedArrival);
+                    const diffDays = Math.ceil((etaDate.getTime() - Date.now()) / 86400000);
+                    const relative = diffDays > 1 ? `بعد ${diffDays} أيام` : (diffDays === 1 ? 'غداً' : (diffDays === 0 ? 'اليوم' : `متأخر ${Math.abs(diffDays)} يوم`));
+                    eta = `${relative} — ${etaDate.toLocaleString('ar', {dateStyle:'medium', timeStyle:'short'})}`;
+                }
+                const approved = o.status === 'approved' || o.status === 'delivered';
+                return `
+                <div class="section-card" style="border: 1px solid #e0dcd3;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                        <strong>#${o.id}</strong>${badgeHtml}
+                    </div>
+                    <div style="font-size:12px; color:#666; margin-bottom:8px;">${o.hijri} | ${o.gregorian} • <strong>${formatPrice(o.total)}</strong></div>
+                    <div class="tracker-steps">
+                        <div class="step active"><div class="step-dot"></div>تم الإرسال</div>
+                        <div class="step ${approved ? 'active' : ''}"><div class="step-dot"></div>موافقة التاجر</div>
+                        <div class="step ${approved && o.driver ? 'active' : ''}"><div class="step-dot"></div>تم الإسناد للمندوب</div>
+                        <div class="step ${o.status === 'delivered' ? 'active' : ''}"><div class="step-dot"></div>تم التوصيل</div>
+                    </div>
+                    <div style="background:#f5f2eb;padding:8px;border-radius:6px;font-size:13px;margin-bottom:8px;">• ${o.items}</div>
+                    <div class="driver-box">🕒 <strong>موعد الوصول المتوقع:</strong> ${eta}</div>
+                    ${o.status === 'delivered' ? '<div class="driver-box" style="border-color:#b6dcff;background:#eff7ff;color:#084b83;">✅ تم إرسال موافقة التاجر للمندوب وتم التوصيل بنجاح.</div>' : ''}
+                    ${o.driver ? `<div class="driver-box" style="border-color:var(--success);background:#f0fff4;">🚚 <strong>مندوب التوصيل:</strong> ${o.driver.name}<br>📞 <strong>رقم التواصل:</strong> <a href="tel:${o.driver.phone}">${o.driver.phone}</a></div>` : '<div class="driver-box">🕒 سيتم إظهار بيانات المندوب بعد موافقة التاجر.</div>'}
+                </div>`;
+            }).join('');
+        }
+
+        function deleteMyRejectedOrders() {
+            if (!currentUser) return;
+            const phone = (currentUser.phone || '').replace(/\s/g, '');
+            const rejected = orders.filter(o => o.status === 'rejected' && (o.customerPhone || '').replace(/\s/g, '') === phone);
+            if (!rejected.length) return alert('لا توجد طلبات مرفوضة لحذفها.');
+            if (!confirm(`حذف ${rejected.length} من الطلبات المرفوضة؟`)) return;
+            orders = orders.filter(o => !(o.status === 'rejected' && (o.customerPhone || '').replace(/\s/g, '') === phone));
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            renderOrders();
+        }
+
+        function addDriver() {
+            const name = document.getElementById('driverNameInput').value.trim();
+            const phone = document.getElementById('driverPhoneInput').value.trim();
+            if (!name || !phone) return alert('يرجى إدخال اسم المندوب ورقم الاتصال');
+
+            drivers.push({ id: Date.now(), name, phone });
+            localStorage.setItem('saram_drivers', JSON.stringify(drivers));
+            document.getElementById('driverNameInput').value = '';
+            document.getElementById('driverPhoneInput').value = '';
+            renderAll();
+        }
+
+        function deleteDriver(id) {
+            drivers = drivers.filter(d => d.id !== id);
+            localStorage.setItem('saram_drivers', JSON.stringify(drivers));
+            renderAll();
+        }
+
+        function renderDrivers() {
+            const list = document.getElementById('driversList');
+            list.innerHTML = drivers.map(d => `
+                <div class="admin-item">
+                    <div>
+                        <strong>🚚 ${d.name}</strong><br>
+                        <small>📞 ${d.phone}</small>
+                    </div>
+                    <button class="btn-danger" onclick="deleteDriver(${d.id})">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('adminOrdersList');
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#888;">لا توجد طلبات واردة</p>';
+                return;
+            }
+            list.innerHTML = orders.map((o, index) => `
+                <div class="section-card" style="border:1px solid #ddd;background:#fafafa;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:5px;gap:8px;flex-wrap:wrap;">
+                        <strong>طلب #${o.id}</strong>
+                        <span>${o.status === 'pending' ? '⏳ معلق' : (o.status === 'approved' ? '✅ معتمد' : (o.status === 'delivered' ? '📦 تم التوصيل' : '❌ مرفوض'))}</span>
+                    </div>
+                    <div style="font-size:12px;margin-bottom:6px;">🚚 نوع التوصيل: ${o.deliveryType === 'international' ? 'شحن دولي' : 'توصيل محلي'}<br>👤 العميل: ${o.customer}<br>📍 العنوان: ${o.address}<br>${o.customerEmail ? `✉️ البريد الإلكتروني: ${o.customerEmail}<br>` : ''}🛍️ المنتجات: ${o.items} (<strong>${formatPrice(o.total)}</strong>)<br>⚖️ الوزن الإجمالي: ${o.totalWeightGrams ? (o.totalWeightGrams >= 1000 ? (o.totalWeightGrams/1000).toFixed(3)+' كجم' : o.totalWeightGrams+' جرام') : 'غير محدد'}</div>
+                    <div class="form-group">
+                        <label style="font-size:12px;font-weight:bold;">موعد الوصول المتوقع للعميل:</label>
+                        <input class="form-control" type="datetime-local" id="eta-${index}" value="${o.expectedArrival || ''}">
+                        <button class="btn-gold" style="width:100%;margin-top:6px;" onclick="saveExpectedArrival(${index})">💾 حفظ موعد الوصول</button>
+                    </div>
+                    ${o.status === 'pending' ? `<div class="form-group"><label style="font-size:12px;font-weight:bold;">اختر مندوب التوصيل:</label><select class="form-control" id="driverSelect-${index}"><option value="">-- اختر المندوب --</option>${drivers.map(d => `<option value="${d.id}" ${o.driver && o.driver.id === d.id ? 'selected' : ''}>${d.name} (${d.phone})</option>`).join('')}</select></div><div class="form-row"><button class="btn-primary" onclick="approveOrder(${index})">✅ موافقة وإسناد للمندوب</button><button class="btn-danger" onclick="rejectOrder(${index})">رفض</button></div>` : ''}
+                    ${o.status === 'approved' ? `<button class="btn-primary" style="width:100%;margin-top:8px;" onclick="markOrderDelivered(${index})">📦 تأكيد تم التوصيل</button><button class="btn-gold" style="width:100%;margin-top:8px;" onclick="sendOrderToDriver(${index})">📲 إرسال تفاصيل التوصيل للمندوب عبر واتساب</button>` : ''}
+                    ${o.status === 'delivered' ? '<div class="driver-box" style="border-color:#b6dcff;background:#eff7ff;">تم تأكيد توصيل هذا الطلب.</div>' : ''}
+                </div>`).join('');
+        }
+
+        function saveExpectedArrival(index) {
+            const input = document.getElementById(`eta-${index}`);
+            if (!orders[index] || !input) return;
+            if (!input.value) return alert('اختر موعد الوصول المتوقع أولاً.');
+            orders[index].expectedArrival = input.value;
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            alert('تم حفظ موعد الوصول وسيظهر للعميل في صفحة طلباتي.');
+            renderAll();
+        }
+
+        function markOrderDelivered(index) {
+            if (!orders[index] || orders[index].status !== 'approved') return;
+            if (!confirm('تأكيد أن الطلب تم توصيله للعميل؟')) return;
+            orders[index].status = 'delivered';
+            orders[index].deliveredAt = new Date().toISOString();
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            renderAll();
+        }
+
+        function deleteAllRejectedOrders() {
+            const count = orders.filter(o => o.status === 'rejected').length;
+            if (!count) return alert('لا توجد طلبات مرفوضة لحذفها.');
+            if (!confirm(`هل تريد حذف جميع الطلبات المرفوضة (${count}) نهائياً؟`)) return;
+            orders = orders.filter(o => o.status !== 'rejected');
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            renderAll();
+        }
+
+        function approveOrder(index) {
+            const driverId = Number(document.getElementById(`driverSelect-${index}`).value);
+            if (!driverId) return alert('يرجى اختيار مندوب التوصيل أولاً قبل الموافقة!');
+
+            const selectedDriver = drivers.find(d => d.id === driverId);
+            orders[index].status = 'approved';
+            orders[index].driver = selectedDriver;
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            alert(`تمت الموافقة على الطلب وإسناده للمندوب: ${selectedDriver.name}`);
+            renderAll();
+        }
+
+        function rejectOrder(index) {
+            orders[index].status = 'rejected';
+            orders[index].driver = null;
+            localStorage.setItem('saram_orders', JSON.stringify(orders));
+            renderAll();
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('newProdName').value;
+            const price = Number(document.getElementById('newProdPrice').value);
+            const oldPrice = Number(document.getElementById('newProdOldPrice').value) || null;
+            const cat = document.getElementById('newProdCat').value;
+            const stock = Number(document.getElementById('newProdStock').value) || 10;
+            const weightAmount = Number(document.getElementById('newProdWeight').value);
+            const weightUnit = document.getElementById('newProdWeightUnit').value;
+            const fileInput = document.getElementById('newProdImg');
+
+            if (!name || !price) return alert('يرجى إدخال اسم المنتج والسعر');
+            if (!Number.isFinite(weightAmount) || weightAmount <= 0) return alert('أدخل وزن المنتج بالجرام أو الكيلو.');
+
+            const saveProduct = (imgUrl) => {
+                products.unshift({ id: Date.now(), name, price, oldPrice, cat, stock, weightAmount, weightUnit, img: imgUrl });
+                localStorage.setItem('saram_products', JSON.stringify(products));
+                document.getElementById('newProdName').value = '';
+                document.getElementById('newProdPrice').value = '';
+                alert('تمت إضافة المنتج بنجاح!');
+                renderAll();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => saveProduct(e.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                saveProduct('https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400');
+            }
+        }
+
+        function openEditProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return alert('لم يتم العثور على المنتج.');
+            editingProductId = id;
+            editedImageData = null;
+            document.getElementById('editProdName').value = p.name;
+            document.getElementById('editProdCat').value = p.cat;
+            document.getElementById('editProdPrice').value = p.price;
+            document.getElementById('editProdOldPrice').value = p.oldPrice || '';
+            document.getElementById('editProdStock').value = p.stock;
+            document.getElementById('editProdWeight').value = p.weightAmount || '';
+            document.getElementById('editProdWeightUnit').value = p.weightUnit || 'g';
+            document.getElementById('editProdImg').value = '';
+            document.getElementById('editProdPreview').src = p.img;
+            updateEditDiscount();
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page-edit-product').classList.add('active');
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function updateEditDiscount() {
+            const price = Number(document.getElementById('editProdPrice').value) || 0;
+            const oldPrice = Number(document.getElementById('editProdOldPrice').value) || 0;
+            const pct = oldPrice > price && oldPrice > 0 ? Math.round(((oldPrice-price)/oldPrice)*100) : 0;
+            document.getElementById('editDiscountLabel').textContent = `نسبة الخصم: ${pct}%`;
+        }
+
+        function previewEditImage(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => { editedImageData = e.target.result; document.getElementById('editProdPreview').src = editedImageData; };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProductEdits() {
+            const p = products.find(item => item.id === editingProductId);
+            if (!p) return alert('المنتج غير موجود.');
+            const name = document.getElementById('editProdName').value.trim();
+            const price = Number(document.getElementById('editProdPrice').value);
+            const oldPriceInput = document.getElementById('editProdOldPrice').value;
+            const oldPrice = oldPriceInput === '' ? null : Number(oldPriceInput);
+            const stock = Number(document.getElementById('editProdStock').value);
+            const weightAmount = Number(document.getElementById('editProdWeight').value);
+            const weightUnit = document.getElementById('editProdWeightUnit').value;
+            if (!name || !Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0 || !Number.isFinite(weightAmount) || weightAmount <= 0 || (oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice <= 0))) return alert('تحقق من الاسم والأسعار والكمية.');
+            p.name = name; p.cat = document.getElementById('editProdCat').value; p.price = price;
+            p.oldPrice = oldPrice && oldPrice > price ? oldPrice : null;
+            p.stock = stock; p.weightAmount = weightAmount; p.weightUnit = weightUnit;
+            if (editedImageData) p.img = editedImageData;
+            localStorage.setItem('saram_products', JSON.stringify(products));
+            alert('تم حفظ تعديلات المنتج بنجاح.');
+            backToAdmin();
+        }
+
+        function confirmDeleteEditedProduct() {
+            const p = products.find(item => item.id === editingProductId);
+            if (!p) return backToAdmin();
+            if (confirm(`هل أنت متأكد من حذف المنتج «${p.name}» نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`)) {
+                products = products.filter(item => item.id !== editingProductId);
+                localStorage.setItem('saram_products', JSON.stringify(products));
+                editingProductId = null;
+                alert('تم حذف المنتج نهائياً.');
+                backToAdmin();
+            }
+        }
+
+        function backToAdmin() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page-admin').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[3].classList.add('active');
+            renderAll();
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function customerCalculatedPoints(customer) {
+            const phone = (customer.phone || '').replace(/\s/g, '');
+            const deliveredSpend = orders.filter(o => o.status === 'delivered' && (o.customerPhone || '').replace(/\s/g, '') === phone).reduce((sum, o) => sum + Number(o.total || 0), 0);
+            return Math.floor(deliveredSpend / 500) + Number(customer.manualPoints || 0);
+        }
+
+        function renderAdminCustomers() {
+            const host = document.getElementById('adminCustomersList');
+            if (!host) return;
+            if (!customers.length) { host.innerHTML = '<p style="color:#888;text-align:center">لا توجد حسابات عملاء مسجلة حتى الآن.</p>'; return; }
+            host.innerHTML = customers.map((c, i) => {
+                const spent = orders.filter(o => o.status === 'delivered' && (o.customerPhone || '').replace(/\s/g, '') === (c.phone || '').replace(/\s/g, '')).reduce((sum,o)=>sum+Number(o.total||0),0);
+                const points = customerCalculatedPoints(c);
+                return `<div class="admin-item" style="display:block;margin-bottom:10px"><strong>${escapeHtml(c.name)}</strong><br><small>📱 ${escapeHtml(c.phone)}<br>تاريخ التسجيل: ${c.registeredAt ? new Date(c.registeredAt).toLocaleDateString('ar') : 'غير متوفر'} • مرات الدخول: ${Number(c.loginCount||0)}<br>آخر دخول: ${c.lastLogin ? new Date(c.lastLogin).toLocaleString('ar') : 'غير متوفر'}<br>إجمالي الطلبات المكتملة: ${formatPrice(spent)} • نقاط الشراء: ${Math.floor(spent/500)}</small><div class="form-row" style="margin-top:8px;align-items:center"><label style="font-size:12px">تعديل النقاط اليدوية:</label><input class="form-control" type="number" id="customer-points-${i}" value="${Number(c.manualPoints||0)}" step="1"><button class="btn-gold" onclick="saveCustomerPoints(${i})">حفظ النقاط</button></div><strong style="font-size:13px;color:var(--success)">الرصيد الكلي: ${points} نقطة</strong></div>`;
+            }).join('');
+        }
+
+        function saveCustomerPoints(index) {
+            const c = customers[index]; const input = document.getElementById(`customer-points-${index}`);
+            if (!c || !input) return;
+            const value = Number(input.value);
+            if (!Number.isInteger(value) || value < -100000) return alert('أدخل عدد نقاط صحيحاً.');
+            c.manualPoints = value;
+            localStorage.setItem('saram_customers', JSON.stringify(customers));
+            renderAdminCustomers();
+            alert('تم تحديث نقاط العميل.');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('adminProductsList');
+            list.innerHTML = products.map(p => `
+                <div class="admin-item">
+                    <div style="min-width:0;">
+                        <strong>${p.name}</strong><br>
+                        <small>السعر: ${formatPrice(p.price)} | الكمية: ${p.stock} | وزن العبوة: ${p.weightAmount ? (p.weightAmount + (p.weightUnit === 'kg' ? ' كجم' : ' جرام')) : 'غير محدد'}</small><br>
+                        ${p.stock <= 0 ? '<span class="stock-out">نفدت الكمية</span>' : (p.stock < 4 ? '<span class="stock-warning">⚠️ قارب على النفاد</span>' : '')}
+                    </div>
+                    <button class="btn-edit" onclick="openEditProduct(${p.id})">✏️ تعديل</button>
+                </div>
+            `).join('');
+            const sales = orders.filter(o => o.status === 'approved' || o.status === 'delivered').reduce((sum,o) => sum + Number(o.total || 0), 0);
+            document.getElementById('kpiSales').textContent = formatPrice(sales);
+            document.getElementById('kpiPending').textContent = orders.filter(o => o.status === 'pending').length;
+            document.getElementById('kpiLowStock').textContent = products.filter(p => p.stock > 0 && p.stock < 4).length;
+        }
+
+        function sendOrderToDriver(index) {
+            const o = orders[index];
+            if (!o || o.status !== 'approved' || !o.driver) return alert('يجب اعتماد الطلب وتعيين المندوب أولاً.');
+            const phone = String(o.driver.phone || '').replace(/\D/g, '');
+            if (!phone) return alert('رقم هاتف المندوب غير صالح.');
+            const message = `تفاصيل توصيل طلب متجر سرام\nرقم الطلب: ${o.id}\nاسم العميل: ${o.customerName || o.customer || 'غير متوفر'}\nرقم العميل: ${o.customerPhone || 'غير متوفر'}\nالعنوان: ${o.address || 'غير متوفر'}\nالمبلغ المطلوب تحصيله: ${formatPrice(o.total)}\nالمنتجات: ${o.items || ''}`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function shareWhatsapp(name, price) {
+            const text = encodeURIComponent(`مرحباً متجر سرام، أرغب بالاستفسار عن منتج: ${name} بسعر ${price} ر.س`);
+            window.open(`https://wa.me/66500000000?text=${text}`, '_blank');
+        }
+
+        function renderAll() {
+            renderProducts();
+            renderCart();
+            renderOrders();
+            renderDrivers();
+            renderAdminOrders();
+            renderAdminProducts();
+            renderAdminCustomers();
+        }
+    </script>
+</body>
+</html>
